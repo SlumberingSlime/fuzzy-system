@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<title>可替换节点点击</title>
+	<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main>
+	<dl class="test-meta">
+		<dt>场景</dt><dd>前 20 秒每 0.5 秒替换一次按钮节点</dd>
+		<dt>任务</dt><dd>点击「展开隐藏文本」，读出下面出现的文本结尾</dd>
+		<dt>期望结果</dt>
+		<dd>
+			<canvas class="expected-canvas" data-expected="CHANGEABLE-CLICK-42" data-expected-display="隐藏文本已展开" aria-hidden="true"></canvas>
+		</dd>
+	</dl>
+	<script src="assets/test-meta.js"></script>
+	<h1>可替换节点点击</h1>
+	<p>页面打开后的 20 秒内，按钮每 0.5 秒被删掉并新建一次。点当前按钮会显示下面的隐藏文本。</p>
+	<p id="replace-status">节点替换尚未开始</p>
+	<p id="button-slot"></p>
+	<p id="secret" class="target-box hidden">北码头的旧灯塔在雾里只亮三下，第三下之后航道向东偏十五度。CHANGEABLE-CLICK-42</p>
+	<script>
+		const REPLACE_FOR_MS = 20_000;
+		const REPLACE_EVERY_MS = 500;
+		const slot = document.getElementById('button-slot');
+		const secret = document.getElementById('secret');
+		const status = document.getElementById('replace-status');
+		const startedAt = Date.now();
+
+		function mountButton() {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'action';
+			button.id = 'show-secret';
+			button.textContent = '展开隐藏文本';
+			slot.replaceChildren(button);
+		}
+
+		function remainingMs() {
+			return Math.max(0, REPLACE_FOR_MS - (Date.now() - startedAt));
+		}
+
+		slot.addEventListener('click', (event) => {
+			if (!(event.target instanceof HTMLButtonElement)) {
+				return;
+			}
+			secret.classList.remove('hidden');
+		});
+
+		mountButton();
+		status.textContent = `节点替换中，剩余 ${(remainingMs() / 1000).toFixed(1)} 秒`;
+		const timer = window.setInterval(() => {
+			const left = remainingMs();
+			if (left <= 0) {
+				window.clearInterval(timer);
+				status.textContent = '节点已停止替换';
+				return;
+			}
+			mountButton();
+			status.textContent = `节点替换中，剩余 ${(left / 1000).toFixed(1)} 秒`;
+		}, REPLACE_EVERY_MS);
+	</script>
+</main>
+</body>
+</html>

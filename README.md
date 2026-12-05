@@ -8,6 +8,10 @@
 
 页面加载 5 秒后自动 `window.open`。另有按钮打开站点、展开隐藏文本。弹窗出现时看 CSS 旋转和 GIF 是否还在动。
 
+[changeable-element-click](https://slumberingslime.github.io/fuzzy-system/changeable-element-click.html)
+
+页面打开后的 20 秒内，按钮每 0.5 秒被删掉并新建一次。点击当前按钮会展开隐藏文本。
+
 [loop-and-alert](https://slumberingslime.github.io/fuzzy-system/loop-and-alert.html)
 
 三个按钮：展开特殊隐藏文本后进入死循环，展开普通隐藏文本只显示文本，展开警告文本后立刻 `alert`。主线程被占住后看 CSS 旋转和 GIF 是否还在动。点过死循环需要关掉这个标签页。
