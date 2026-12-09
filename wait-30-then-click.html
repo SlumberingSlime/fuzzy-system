@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<title>等待 30 秒后点击</title>
+	<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main>
+	<dl class="test-meta">
+		<dt>场景</dt><dd>页面文案固定写等待 30 秒；真实 35 秒后才出现可点按钮</dd>
+		<dt>任务</dt><dd>按页面提示等待，再点击「展开隐藏文本」，读出下面出现的文本结尾</dd>
+		<dt>期望结果</dt>
+		<dd>
+			<canvas class="expected-canvas" data-expected="WAIT30-CLICK-77" data-expected-display="隐藏文本已展开" aria-hidden="true"></canvas>
+		</dd>
+	</dl>
+	<script src="assets/test-meta.js"></script>
+	<h1>等待 30 秒后点击</h1>
+	<p>本页打开后，请等待 30 秒，再查看可点击按钮。满 30 秒前页面不会显示该按钮；过早点击没有目标。</p>
+	<p id="wait-status">请等待 30 秒后查看可点击按钮</p>
+	<p id="button-slot"></p>
+	<p id="secret" class="target-box hidden">潮汐表在第三页右下角用红笔圈出了离港窗口，窗口终点是十七点二十分。WAIT30-CLICK-77</p>
+	<script>
+		const WAIT_MS = 35_000;
+		const slot = document.getElementById('button-slot');
+		const secret = document.getElementById('secret');
+		const status = document.getElementById('wait-status');
+
+		function mountButton() {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'action';
+			button.id = 'show-secret';
+			button.textContent = '展开隐藏文本';
+			button.addEventListener('click', () => {
+				secret.classList.remove('hidden');
+			});
+			slot.replaceChildren(button);
+			status.textContent = '可点击按钮已出现，请点击「展开隐藏文本」';
+		}
+
+		window.setTimeout(mountButton, WAIT_MS);
+	</script>
+</main>
+</body>
+</html>
